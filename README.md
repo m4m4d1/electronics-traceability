@@ -33,7 +33,7 @@ own from the product control plan. Every rejected unit carries a defect code own
 ## Roadmap this week
 
 - [x] Mon: scaffold, process flow and data model
-- [ ] Tue: production simulator and storage
+- [x] Tue: production simulator and storage
 - [ ] Wed: REST API, yield, genealogy and alerts
 - [ ] Thu: dashboard
 - [ ] Fri: process flow map and alerts panel
