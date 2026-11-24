@@ -34,7 +34,7 @@ own from the product control plan. Every rejected unit carries a defect code own
 
 - [x] Mon: scaffold, process flow and data model
 - [x] Tue: production simulator and storage
-- [ ] Wed: REST API, yield, genealogy and alerts
+- [x] Wed: REST API, yield, genealogy and alerts
 - [ ] Thu: dashboard
 - [ ] Fri: process flow map and alerts panel
 - [ ] Sat: Docker, tests and documentation
