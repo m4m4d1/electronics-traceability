@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electronics Assembly Traceability · Batam</title>
+<meta name="description" content="Lot traceability for a semiconductor assembly-and-test line: genealogy, yield per step, defect Pareto and alerts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="logo" aria-hidden="true">▦</div>
+    <div class="title">
+      <h1><span class="t-en">Electronics Assembly Traceability</span><span class="t-id">Ketertelusuran Perakitan Elektronik</span></h1>
+      <p><span class="t-en">Assembly &amp; test line · PT Batam Semikon Presisi (fictional) · Batam</span><span class="t-id">Lini perakitan &amp; uji · PT Batam Semikon Presisi (fiktif) · Batam</span></p>
+    </div>
+    <div class="top-right">
+      <span class="pill demo-pill"><span class="t-en">Demo · simulated data</span><span class="t-id">Demo · data simulasi</span></span>
+      <span class="pill" id="updated">…</span>
+      <button class="lang" type="button" aria-label="Switch language"><span data-l="en">EN</span><span data-l="id">ID</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2><span class="t-en">Lots</span><span class="t-id">Lot</span><span class="muted"><span class="t-en">click a row for its genealogy</span><span class="t-id">klik baris untuk riwayat lot</span></span></h2>
+      <div class="toolbar">
+        <input id="lot-search" type="search" placeholder="Lot ID, e.g. BT2610" aria-label="Search lot ID" autocomplete="off">
+        <select id="lot-status" aria-label="Status">
+          <option value="">All / Semua</option>
+          <option value="wip">In process / Dalam proses</option>
+          <option value="hold">On hold / Ditahan</option>
+          <option value="split">Split / Dipecah</option>
+          <option value="done">Packed / Dikemas</option>
+        </select>
+        <span class="muted" id="lot-count"></span>
+      </div>
+      <div class="table-wrap tall">
+        <table>
+          <thead><tr>
+            <th>Lot</th>
+            <th><span class="t-en">Product</span><span class="t-id">Produk</span></th>
+            <th><span class="t-en">Step</span><span class="t-id">Tahap</span></th>
+            <th>Status</th>
+            <th class="num"><span class="t-en">Units</span><span class="t-id">Unit</span></th>
+            <th class="num">Yield</th>
+          </tr></thead>
+          <tbody id="lot-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="detail">
+      <div class="detail-head">
+        <div>
+          <h3 id="d-name" class="mono-title">…</h3>
+          <div class="muted" id="d-where"></div>
+          <div id="d-status"></div>
+          <div class="family" id="d-family"></div>
+        </div>
+        <div class="big-index"><b id="d-yield">–</b><div class="muted"><span class="t-en">lot yield so far</span><span class="t-id">yield lot sejauh ini</span></div></div>
+      </div>
+      <div id="d-hold"></div>
+      <div class="table-wrap">
+        <table class="route">
+          <thead><tr>
+            <th><span class="t-en">Step</span><span class="t-id">Tahap</span></th>
+            <th><span class="t-en">Machine</span><span class="t-id">Mesin</span></th>
+            <th>Shift</th>
+            <th><span class="t-en">Out</span><span class="t-id">Keluar</span></th>
+            <th class="num"><span class="t-en">In → out</span><span class="t-id">Masuk → keluar</span></th>
+            <th class="num">Yield</th>
+            <th><span class="t-en">Defects</span><span class="t-id">Cacat</span></th>
+          </tr></thead>
+          <tbody id="d-route"></tbody>
+        </table>
+      </div>
+      <div class="chart-box short"><canvas id="d-chart" aria-label="Yield per step of this lot"></canvas></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2><span class="t-en">Yield by step, last 24 hours</span><span class="t-id">Yield per tahap, 24 jam terakhir</span><span class="muted"><span class="t-en">click a step</span><span class="t-id">klik tahap</span></span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th><span class="t-en">Step</span><span class="t-id">Tahap</span></th>
+            <th class="num">Lot</th>
+            <th class="num"><span class="t-en">Rejects</span><span class="t-id">Reject</span></th>
+            <th class="num">Yield</th>
+            <th class="num">Target</th>
+            <th class="num" title="Lots waiting (+ on hold)">WIP</th>
+          </tr></thead>
+          <tbody id="step-rows"></tbody>
+        </table>
+      </div>
+      <div class="chart-box short"><canvas id="t-chart" aria-label="Yield trend of the selected step"></canvas></div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">Defect Pareto, last 24 hours</span><span class="t-id">Pareto cacat, 24 jam terakhir</span>
+        <span class="seg" id="pareto-scope">
+          <button type="button" data-scope="step" class="on"><span class="t-en">Selected step</span><span class="t-id">Tahap terpilih</span></button>
+          <button type="button" data-scope="all"><span class="t-en">All steps</span><span class="t-id">Semua tahap</span></button>
+        </span>
+      </h2>
+      <div class="muted small" id="pareto-title"></div>
+      <div class="chart-box"><canvas id="p-chart" aria-label="Defect Pareto"></canvas></div>
+      <div class="pareto-list" id="pareto-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="t-en">Fictional plant, simulated data. Yield targets are typical values, not a standard. Open source (MIT).</span>
+  <span class="t-id">Pabrik fiktif, data simulasi. Target yield adalah nilai lazim, bukan standar. Sumber terbuka (MIT).</span>
+  <a href="https://github.com/m4m4d1/electronics-traceability">GitHub</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

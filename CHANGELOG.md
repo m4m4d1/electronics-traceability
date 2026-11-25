@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Bilingual (EN/ID) dashboard: summary, lot table with search, lot genealogy with yield chart, yield by
+  step with trend, and defect Pareto.
 - REST API: lots with search, full lot genealogy, yield per step and machine, defect Pareto, summary,
   alerts and a track-out ingest endpoint (`/docs` for details).
 - Production simulator with drift days, machine excursions, holds and lot splits, and SQLite storage
