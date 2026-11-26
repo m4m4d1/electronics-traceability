@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Process flow map (steps coloured by yield, route of the selected lot) and a 24-hour alerts panel.
 - Bilingual (EN/ID) dashboard: summary, lot table with search, lot genealogy with yield chart, yield by
   step with trend, and defect Pareto.
 - REST API: lots with search, full lot genealogy, yield per step and machine, defect Pareto, summary,

@@ -118,6 +118,19 @@
       <div class="pareto-list" id="pareto-list"></div>
     </div>
   </section>
+
+  <section class="grid flow-row">
+    <div class="panel">
+      <h2><span class="t-en">Process flow</span><span class="t-id">Alur proses</span><span class="muted"><span class="t-en">colour = step yield, last 24 h · click a step</span><span class="t-id">warna = yield tahap, 24 jam · klik tahap</span></span></h2>
+      <p class="muted small plant"><span class="t-en">PT Batam Semikon Presisi (fictional) · Batamindo Industrial Park, Muka Kuning, Batam · lots move left to right, top to bottom</span><span class="t-id">PT Batam Semikon Presisi (fiktif) · Batamindo Industrial Park, Muka Kuning, Batam · lot bergerak dari kiri ke kanan, atas ke bawah</span></p>
+      <div class="flow" id="flow" role="list" aria-label="Process flow of the assembly and test line"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="panel">
+      <h2><span class="t-en">Alerts, last 24 hours</span><span class="t-id">Peringatan, 24 jam terakhir</span><span class="muted" id="alert-count"></span></h2>
+      <ul class="alerts" id="alerts"></ul>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -128,5 +141,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="app.js"></script>
+<script src="map.js"></script>
 </body>
 </html>
