@@ -1,6 +1,6 @@
 [project]
 name = "electronics-traceability"
-version = "0.1.0"
+version = "1.0.0"
 description = "Electronics Assembly Traceability System for a semiconductor assembly-and-test line"
 requires-python = ">=3.10"
 license = { text = "MIT" }

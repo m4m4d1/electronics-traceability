@@ -10,6 +10,8 @@ Pareto, and raises alerts when a step falls below its yield target or a lot is p
 > Week 5 of Nusantara Intel: one new open-source
 > information system for Indonesia every week, built in public one step per day.
 
+**Live demo:** https://m4m4d1.github.io/electronics-traceability/ (simulated data)
+
 ## Features
 
 - **Lot genealogy**: every step a lot passed, with machine, shift, operator, track-out time,
@@ -123,7 +125,7 @@ for a mature QFN/DFN line, not a published standard: set your own from the produ
 Defect categories follow common practice (JEDEC JESD22-B101 external visual, MIL-STD-883 method
 2011 bond pull); verify them against your customer specifications before official use.
 
-## Roadmap this week
+## Built this week
 
 - [x] Mon: scaffold, process flow and data model
 - [x] Tue: production simulator and storage
@@ -131,7 +133,7 @@ Defect categories follow common practice (JEDEC JESD22-B101 external visual, MIL
 - [x] Thu: dashboard
 - [x] Fri: process flow map and alerts panel
 - [x] Sat: Docker, tests and documentation
-- [ ] Sun: live demo and v1.0 release
+- [x] Sun: live demo and v1.0 release
 
 ## License
 

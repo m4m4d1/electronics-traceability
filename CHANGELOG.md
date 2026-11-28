@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
+First release.
+
+- Live demo on GitHub Pages, built from a static snapshot of the API (`python -m app.export_demo`).
 - Dockerfile, tests for the ingest and release endpoints and API key, and full documentation.
 - Process flow map (steps coloured by yield, route of the selected lot) and a 24-hour alerts panel.
 - Bilingual (EN/ID) dashboard: summary, lot table with search, lot genealogy with yield chart, yield by
